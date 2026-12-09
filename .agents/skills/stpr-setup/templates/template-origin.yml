@@ -1,0 +1,43 @@
+# Origin of the STPR template for <NOMBRE_PROYECTO>
+#
+# This file declares which canonical references the template uses
+# and where they live in the repository. It is not runtime configuration:
+# it is documentation so that the AI and the maintainers know which
+# files are the source of truth for each pattern.
+
+project: <NOMBRE_PROYECTO>
+platform: <backend | android | ios | frontend | cli>
+language: <lenguaje>
+architecture: <arquitectura>
+<migration_objective: objetivo de migración legacy si aplica>
+<default_pattern_for_new_code: patrón por defecto para código nuevo si aplica>
+
+# Skeleton: the repository itself acts as the operational skeleton.
+skeleton:
+  type: existing-project | greenfield
+  root: <ruta raíz de código>
+  features: <ruta de features/módulos>
+  shared: <ruta de código compartido>
+  tests: <ruta de tests>
+  fakes: <ruta de fakes si existe>
+  skills: .github/skills/
+  copilot_instructions: .github/copilot-instructions.md
+
+# Template: canonical references of real project patterns.
+template:
+  stpr_invariants: .stpr/template/STPR_INVARIANTS.md
+  template_readme: .stpr/template/README.md
+
+  canonical_references:
+    - name: <nombre de la referencia>
+      path: <ruta exacta verificada>
+      pattern: <patrón que representa>
+      represents: <capability tipo: feature simple / con estado / integración externa / navegación...>
+      key_files:
+        - <archivo clave 1>
+        - <archivo clave 2>
+
+  testing_references:
+    - name: <nombre del test canónico>
+      path: <ruta>
+      pattern: <patrón de test + fake>
